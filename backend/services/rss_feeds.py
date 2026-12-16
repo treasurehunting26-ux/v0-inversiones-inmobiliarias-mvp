@@ -34,6 +34,9 @@ import logging
 import os
 import urllib.request
 import urllib.error
+import html
+import re
+import urllib.parse
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
@@ -142,6 +145,25 @@ def get_source_configs() -> list[SourceConfig]:
     return configs
 
 
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _clean_text(value: str | None) -> str:
+    """Texto plano: Google Alerts y Reddit envían HTML escapado (<b>, &amp;…)."""
+    text = html.unescape(_TAG_RE.sub(" ", html.unescape(value or "")))
+    return " ".join(text.split())
+
+
+def _real_link(link: str) -> str:
+    """Google Alerts envuelve cada enlace en google.com/url?url=…: se usa el destino real."""
+    parsed = urllib.parse.urlparse(link)
+    if parsed.netloc.endswith("google.com") and parsed.path == "/url":
+        target = urllib.parse.parse_qs(parsed.query).get("url", [""])[0]
+        if target:
+            return target
+    return link
+
+
 def fetch_feed_items(source_name: str, feed_url: str, *, max_items: int = 15) -> list[FeedItem]:
     """
     Descarga y parsea un feed RSS/Atom público. Solo lectura de contenido
@@ -170,9 +192,9 @@ def fetch_feed_items(source_name: str, feed_url: str, *, max_items: int = 15) ->
 
     # RSS 2.0: <rss><channel><item>...
     for item in root.findall(".//item")[:max_items]:
-        title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        description = (item.findtext("description") or "").strip()
+        title = _clean_text(item.findtext("title"))
+        link = _real_link((item.findtext("link") or "").strip())
+        description = _clean_text(item.findtext("description"))
         if title:
             items.append(FeedItem(source=source_name, title=title, link=link, snippet=description))
 
@@ -181,10 +203,15 @@ def fetch_feed_items(source_name: str, feed_url: str, *, max_items: int = 15) ->
 
     # Atom: <feed><entry>...
     for entry in root.findall(".//atom:entry", _ATOM_NS)[:max_items]:
-        title = (entry.findtext("atom:title", namespaces=_ATOM_NS) or "").strip()
+        title = _clean_text(entry.findtext("atom:title", namespaces=_ATOM_NS))
         link_el = entry.find("atom:link", _ATOM_NS)
-        link = link_el.get("href", "") if link_el is not None else ""
-        summary = (entry.findtext("atom:summary", namespaces=_ATOM_NS) or "").strip()
+        link = _real_link(link_el.get("href", "") if link_el is not None else "")
+        # Google Alerts y Reddit traen el texto en <content>, no en <summary>:
+        # sin esto la IA solo veía el titular y nada llegaba a cualificar.
+        summary = _clean_text(
+            entry.findtext("atom:summary", namespaces=_ATOM_NS)
+            or entry.findtext("atom:content", namespaces=_ATOM_NS)
+        )
         if title:
             items.append(FeedItem(source=source_name, title=title, link=link, snippet=summary))
 
