@@ -372,6 +372,9 @@ export const en: Dictionary = {
       consent:
         "By submitting this form you agree that an advisor may contact you. We never share your details with third parties.",
       genericError: "We couldn't send your request. Please try again.",
+      fallbackBody: "We couldn't receive your request here. Send it on WhatsApp instead: it's already written with your details.",
+      fallbackCta: "Send on WhatsApp",
+      whatsappIntro: "Hello, I'd like to speak to a B&G Consulting advisor.",
       successTitle: "Thank you for your interest",
       successBody:
         "We've received your request. An advisor will review your message and get in touch with you personally. In the meantime, feel free to explore our opportunities.",
@@ -471,6 +474,8 @@ export const en: Dictionary = {
     required: "Please enter your name, a valid email and, if you choose WhatsApp or a call, your phone number.",
     consentRequired: "We need your consent to be able to contact you.",
     error: "We couldn't send your request. Please try again or message us on WhatsApp.",
+    fallbackBody: "We couldn't receive your request here. Send it on WhatsApp instead: it's already written with your details.",
+    fallbackCta: "Send on WhatsApp",
     directTitle: "Would you rather talk now?",
     directWhatsapp: "Message us on WhatsApp",
     doneTitle: "Thank you, {name}.",

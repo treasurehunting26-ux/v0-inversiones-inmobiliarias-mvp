@@ -4,7 +4,7 @@ import { NavBar } from "@/components/landing/nav-bar"
 import { Footer } from "@/components/landing/footer"
 import { PropertyDetail } from "@/components/catalogo/property-detail"
 import { pageMetadata, type Locale } from "@/lib/i18n"
-import { dossierHtmlFor, presentable, type Property } from "@/lib/properties-api"
+import { dossierHtmlFor, getSnapshotProperty, presentable, type Property } from "@/lib/properties-api"
 import { breadcrumbSchema, dossierLead, dossierPlainText, jsonLd, listingSchema } from "@/lib/seo"
 import { SITE_URL, localizedPath } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n"
@@ -16,19 +16,20 @@ type Props = { params: Promise<{ lang: string; id: string }> }
 /** Propiedad publicada; "missing" solo si la API confirma que no existe (404 real, no un fallo de red). */
 async function fetchProperty(id: string): Promise<Property | null | "missing"> {
   const api = process.env.NEXT_PUBLIC_API_URL
-  if (!api) return null
-  try {
-    const res = await fetch(`${api}/properties/${encodeURIComponent(id)}`, { next: { revalidate: 300 } })
-    if (res.ok) return presentable((await res.json()) as Property)
-    // Un 404 de nuestra API trae {"detail": ...}; el de un proxy caído no, y no debe borrar la ficha de Google
-    if (res.status === 404) {
-      const body = (await res.json().catch(() => null)) as { detail?: unknown } | null
-      if (body && "detail" in body) return "missing"
+  if (api) {
+    try {
+      const res = await fetch(`${api}/properties/${encodeURIComponent(id)}`, { next: { revalidate: 300 } })
+      if (res.ok) return presentable((await res.json()) as Property)
+      // Un 404 de nuestra API trae {"detail": ...}; el de un servidor caído no, y no debe borrar la ficha de Google
+      if (res.status === 404) {
+        const body = (await res.json().catch(() => null)) as { detail?: unknown } | null
+        if (body && "detail" in body) return "missing"
+      }
+    } catch {
+      // API caída: copia del catálogo
     }
-    return null
-  } catch {
-    return null
   }
+  return getSnapshotProperty(id)
 }
 
 /** Titulo, descripcion e imagen al compartir la ficha (WhatsApp, redes, buscadores). */

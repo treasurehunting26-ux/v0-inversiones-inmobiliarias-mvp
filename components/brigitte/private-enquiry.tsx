@@ -51,6 +51,8 @@ export function PrivateEnquiry() {
   const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [done, setDone] = useState(false)
+  /** Si el envío falla, la solicitud completa sale por WhatsApp (no se pierde el contacto). */
+  const [fallbackText, setFallbackText] = useState<string | null>(null)
 
   const summary = useMemo(() => {
     const lines = [
@@ -80,7 +82,15 @@ export function PrivateEnquiry() {
       return
     }
     setError(null)
+    setFallbackText(null)
     setSending(true)
+    const context = [
+      summary,
+      `${t.contactTitle} ${t.channels[channel]} · ${t.times[time]}`,
+      phone.trim() && `${t.phone}: ${phone.trim()}`,
+    ]
+      .filter(Boolean)
+      .join("\n")
     try {
       await submitContact(
         {
@@ -91,20 +101,13 @@ export function PrivateEnquiry() {
           investment_goal: goal ? t.goals[goal] : undefined,
           preferred_property_market: market ? t.markets[market] : undefined,
           budget_range: budget ? t.budgets[budget] : undefined,
-          context: [
-            summary,
-            `${t.contactTitle} ${t.channels[channel]} · ${t.times[time]}`,
-            phone.trim() && `${t.phone}: ${phone.trim()}`,
-          ]
-            .filter(Boolean)
-            .join("\n")
-            .slice(0, 2000),
+          context: context.slice(0, 2000),
         },
         t.error,
       )
       setDone(true)
-    } catch (err) {
-      setError(err instanceof Error && err.message ? err.message : t.error)
+    } catch {
+      setFallbackText(`${t.whatsappIntro}\n\n${name.trim()} · ${email.trim()}\n${context}`)
     } finally {
       setSending(false)
     }
@@ -202,6 +205,19 @@ export function PrivateEnquiry() {
                   {t.consent}
                 </label>
                 {error && <p className="text-sm text-destructive">{error}</p>}
+                {fallbackText && (
+                  <div className="space-y-3 border border-border bg-card p-4" role="alert">
+                    <p className="text-sm leading-relaxed text-foreground">{t.fallbackBody}</p>
+                    <a
+                      href={whatsappLink(fallbackText)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full bg-noir px-6 py-4 text-center text-sm text-noir-foreground transition-opacity hover:opacity-90"
+                    >
+                      {t.fallbackCta}
+                    </a>
+                  </div>
+                )}
                 <button
                   type="submit"
                   disabled={sending}

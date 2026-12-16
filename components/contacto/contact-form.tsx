@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { submitContact } from "@/lib/contact-api"
+import { whatsappLink } from "@/lib/enquiry"
 import { useI18n } from "@/lib/i18n/client"
 import { localizedPath } from "@/lib/i18n/config"
 import { AdvisorLink } from "@/components/brigitte/advisor-link"
@@ -32,9 +33,10 @@ export function ContactForm() {
         t.genericError,
       )
       setStatus("success")
-    } catch (err) {
+    } catch {
+      // Sin servidor la solicitud no se pierde: sale completa por WhatsApp
       setStatus("error")
-      setErrorMsg(err instanceof Error ? err.message : t.genericError)
+      setErrorMsg(t.fallbackBody)
     }
   }
 
@@ -110,9 +112,17 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="text-sm text-destructive" role="alert">
-          {errorMsg}
-        </p>
+        <div className="flex flex-col gap-4 border border-border bg-card p-5" role="alert">
+          <p className="text-sm leading-relaxed text-foreground">{errorMsg}</p>
+          <a
+            href={whatsappLink(`${t.whatsappIntro}\n\n${name.trim()} · ${email.trim()}\n${context.trim()}`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="self-start bg-[var(--color-noir)] px-9 py-4 text-sm font-light tracking-[0.01em] text-[var(--color-noir-foreground)] transition-opacity hover:opacity-90"
+          >
+            {t.fallbackCta}
+          </a>
+        </div>
       )}
 
       <button
