@@ -12,7 +12,7 @@ export const es = {
     keywords:
       "B&G Consulting, inversiones inmobiliarias de lujo, propiedades premium, invertir en inmuebles, oportunidades inmobiliarias internacionales, real estate investment",
     ogDescription:
-      "Selección exclusiva de activos inmobiliarios de alto valor en Europa, Latinoamérica y Dubái, analizados con criterio profesional.",
+      "Selección exclusiva de activos inmobiliarios de alto valor en España, Latinoamérica y Dubái, analizados con criterio profesional.",
   },
 
   nav: {
@@ -85,7 +85,7 @@ export const es = {
       },
       {
         title: "Tres mercados",
-        detail: "Cobertura en Europa, Latinoamérica y Dubái, con criterio local en cada operación.",
+        detail: "Cobertura en España, Latinoamérica y Dubái, con criterio local en cada operación.",
       },
       {
         title: "Acompañamiento directo",
@@ -115,7 +115,7 @@ export const es = {
       {
         name: "Dubái",
         location: "Palm Jumeirah, Downtown y Marina",
-        description: "Rentabilidades excepcionales en uno de los mercados más dinámicos del mundo.",
+        description: "Uno de los mercados inmobiliarios más dinámicos e internacionales del mundo.",
       },
     ],
   },
@@ -149,7 +149,7 @@ export const es = {
     body: "No publicamos catálogos interminables. Seleccionamos un número reducido de activos extraordinarios y dedicamos a cada uno el análisis que merece: rentabilidad, ubicación, potencial de revalorización y riesgo, documentados con el rigor que exige su patrimonio.",
     items: [
       { k: "Selección curada", v: "Solo activos que superan nuestros criterios de inversión." },
-      { k: "Alcance internacional", v: "Oportunidades en Europa, Latinoamérica y Dubái." },
+      { k: "Alcance internacional", v: "Oportunidades en España, Latinoamérica y Dubái." },
       { k: "Acompañamiento experto", v: "Un asesor dedicado en cada paso de la operación." },
     ],
     cta: "Explorar la selección",
@@ -235,7 +235,7 @@ export const es = {
 
   footer: {
     tagline:
-      "Inversiones inmobiliarias de excepción en Europa, Latinoamérica y Dubái. Cada oportunidad, analizada con criterio profesional.",
+      "Inversiones inmobiliarias de excepción en España, Latinoamérica y Dubái. Cada oportunidad, analizada con criterio profesional.",
     platform: "Plataforma",
     howItWorks: "Cómo funciona",
     opportunities: "Oportunidades",
@@ -244,7 +244,7 @@ export const es = {
     contact: "Contacto",
     whatsapp: "WhatsApp",
     markets: "Mercados",
-    marketNames: ["Europa", "Latinoamérica", "Dubái"],
+    marketNames: ["España", "Latinoamérica", "Dubái"],
     legal:
       "Toda inversión conlleva riesgos. La información disponible en esta plataforma no constituye asesoramiento financiero ni una oferta de inversión.",
   },
@@ -386,13 +386,13 @@ export const es = {
   guides: {
     metaTitle: "Guías de inversión inmobiliaria internacional | Europa, LatAm y Dubái",
     metaDescription:
-      "Guías prácticas y verificables sobre inversión inmobiliaria en Europa, Latinoamérica y Dubái: zonas, fiscalidad, comparativas de mercado y preguntas frecuentes.",
+      "Guías prácticas y verificables sobre inversión inmobiliaria en España, Latinoamérica y Dubái: zonas, fiscalidad, comparativas de mercado y preguntas frecuentes.",
     keywords:
       "guías inversión inmobiliaria, invertir inmuebles internacional, guía marbella, guía dubai, comparativa mercados inmobiliarios",
     eyebrow: "Conocimiento",
     title: "Guías de inversión inmobiliaria internacional",
     intro:
-      "Análisis prácticos y verificables para invertir con criterio en Europa, Latinoamérica y Dubái. Sin promesas de rentabilidad. Sin atajos. Solo información útil para decidir mejor.",
+      "Análisis prácticos y verificables para invertir con criterio en España, Latinoamérica y Dubái. Sin promesas de rentabilidad. Sin atajos. Solo información útil para decidir mejor.",
     all: "Todas",
     searchLabel: "Buscar guías",
     searchPlaceholder: "Buscar guías...",

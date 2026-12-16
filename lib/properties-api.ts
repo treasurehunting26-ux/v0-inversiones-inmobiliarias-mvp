@@ -3,7 +3,14 @@
  * Solo lectura. Solo propiedades publicadas (el backend filtra por status="published").
  */
 
+import { displayHorizon, displayPrice } from "@/lib/price"
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || ""
+
+/** Precio con moneda y horizonte legible, para todas las vistas públicas. */
+export function presentable<T extends Pick<Property, "investment_range" | "horizon" | "location">>(p: T): T {
+  return { ...p, investment_range: displayPrice(p.investment_range, p.location), horizon: displayHorizon(p.horizon) }
+}
 
 export type Property = {
   id: string
@@ -32,7 +39,8 @@ export type PropertyListResponse = {
 export const fetcher = async (path: string): Promise<PropertyListResponse> => {
   const res = await fetch(`${API_URL}${path}`, { cache: "no-store" })
   if (!res.ok) throw new Error(`Error ${res.status}`)
-  return res.json()
+  const data = (await res.json()) as PropertyListResponse
+  return { ...data, properties: (data.properties ?? []).map(presentable) }
 }
 
 export const propertyFetcher = async (path: string): Promise<Property> => {
@@ -41,7 +49,7 @@ export const propertyFetcher = async (path: string): Promise<Property> => {
     if (res.status === 404) throw new Error("NOT_FOUND")
     throw new Error(`Error ${res.status}`)
   }
-  return res.json()
+  return presentable((await res.json()) as Property)
 }
 
 /**
@@ -71,7 +79,7 @@ export async function getPublishedProperties(): Promise<Property[]> {
     const res = await fetch(`${API_URL}/properties`, { next: { revalidate: 300 } })
     if (!res.ok) return []
     const data = (await res.json()) as PropertyListResponse
-    return data.properties ?? []
+    return (data.properties ?? []).map(presentable)
   } catch {
     return []
   }

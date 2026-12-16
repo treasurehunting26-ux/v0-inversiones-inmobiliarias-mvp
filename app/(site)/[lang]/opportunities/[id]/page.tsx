@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
-import { permanentRedirect } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import { NavBar } from "@/components/landing/nav-bar"
 import { Footer } from "@/components/landing/footer"
 import { PropertyDetail } from "@/components/catalogo/property-detail"
 import { pageMetadata, type Locale } from "@/lib/i18n"
-import { dossierHtmlFor, type Property } from "@/lib/properties-api"
+import { dossierHtmlFor, presentable, type Property } from "@/lib/properties-api"
 import { breadcrumbSchema, dossierLead, dossierPlainText, jsonLd, listingSchema } from "@/lib/seo"
 import { SITE_URL, localizedPath } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n"
@@ -13,12 +13,19 @@ import { CATEGORY_SLUGS, categoryFromSlug } from "@/lib/categories"
 
 type Props = { params: Promise<{ lang: string; id: string }> }
 
-async function fetchProperty(id: string): Promise<Property | null> {
+/** Propiedad publicada; "missing" solo si la API confirma que no existe (404 real, no un fallo de red). */
+async function fetchProperty(id: string): Promise<Property | null | "missing"> {
   const api = process.env.NEXT_PUBLIC_API_URL
   if (!api) return null
   try {
     const res = await fetch(`${api}/properties/${encodeURIComponent(id)}`, { next: { revalidate: 300 } })
-    return res.ok ? ((await res.json()) as Property) : null
+    if (res.ok) return presentable((await res.json()) as Property)
+    // Un 404 de nuestra API trae {"detail": ...}; el de un proxy caído no, y no debe borrar la ficha de Google
+    if (res.status === 404) {
+      const body = (await res.json().catch(() => null)) as { detail?: unknown } | null
+      if (body && "detail" in body) return "missing"
+    }
+    return null
   } catch {
     return null
   }
@@ -41,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     })
   }
   const property = await fetchProperty(id)
-  if (!property) {
+  if (!property || property === "missing") {
     return { robots: { index: false, follow: true } }
   }
   // Descripción: datos clave + comienzo del texto del dossier (lo que ven buscadores e IA)
@@ -74,7 +81,9 @@ export default async function PropertyDetailPage({ params }: Props) {
   // La ficha se pinta ya en el servidor (sin esqueleto de carga): mejor para
   // buscadores, motores de IA y velocidad. En el navegador se refresca sola.
   const locale = lang as Locale
-  const property = await fetchProperty(id)
+  const found = await fetchProperty(id)
+  if (found === "missing") notFound()
+  const property = found
   const t = getDictionary(locale)
   const schemas = property
     ? [

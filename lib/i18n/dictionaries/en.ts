@@ -9,7 +9,7 @@ export const en: Dictionary = {
     keywords:
       "B&G Consulting, luxury real estate investment, premium property, invest in property, international real estate opportunities, Marbella, Dubai",
     ogDescription:
-      "An exclusive selection of high-value real estate in Europe, Latin America and Dubai, analysed with professional rigour.",
+      "An exclusive selection of high-value real estate in Spain, Latin America and Dubai, analysed with professional rigour.",
   },
 
   nav: {
@@ -82,7 +82,7 @@ export const en: Dictionary = {
       },
       {
         title: "Three markets",
-        detail: "Coverage across Europe, Latin America and Dubai, with local expertise in every transaction.",
+        detail: "Coverage across Spain, Latin America and Dubai, with local expertise in every transaction.",
       },
       {
         title: "Personal guidance",
@@ -112,7 +112,7 @@ export const en: Dictionary = {
       {
         name: "Dubai",
         location: "Palm Jumeirah, Downtown and Marina",
-        description: "Strong returns in one of the world's most dynamic markets.",
+        description: "One of the world's most dynamic and international property markets.",
       },
     ],
   },
@@ -146,7 +146,7 @@ export const en: Dictionary = {
     body: "We don't publish endless catalogues. We select a small number of extraordinary assets and give each one the analysis it deserves: returns, location, growth potential and risk, documented with the rigour your wealth demands.",
     items: [
       { k: "Curated selection", v: "Only assets that meet our investment criteria." },
-      { k: "International reach", v: "Opportunities in Europe, Latin America and Dubai." },
+      { k: "International reach", v: "Opportunities in Spain, Latin America and Dubai." },
       { k: "Expert guidance", v: "A dedicated advisor at every step of the transaction." },
     ],
     cta: "Explore the selection",
@@ -232,7 +232,7 @@ export const en: Dictionary = {
 
   footer: {
     tagline:
-      "Exceptional real estate investments in Europe, Latin America and Dubai. Every opportunity analysed with professional rigour.",
+      "Exceptional real estate investments in Spain, Latin America and Dubai. Every opportunity analysed with professional rigour.",
     platform: "Platform",
     howItWorks: "How it works",
     opportunities: "Opportunities",
@@ -241,7 +241,7 @@ export const en: Dictionary = {
     contact: "Contact",
     whatsapp: "WhatsApp",
     markets: "Markets",
-    marketNames: ["Europe", "Latin America", "Dubai"],
+    marketNames: ["Spain", "Latin America", "Dubai"],
     legal:
       "All investment involves risk. The information on this platform does not constitute financial advice or an offer to invest.",
   },
@@ -383,13 +383,13 @@ export const en: Dictionary = {
   guides: {
     metaTitle: "International real estate investment guides | Europe, LatAm and Dubai",
     metaDescription:
-      "Practical, verifiable guides to real estate investment in Europe, Latin America and Dubai: locations, tax, market comparisons and frequently asked questions.",
+      "Practical, verifiable guides to real estate investment in Spain, Latin America and Dubai: locations, tax, market comparisons and frequently asked questions.",
     keywords:
       "real estate investment guides, international property investment, Marbella guide, Dubai guide, property market comparison",
     eyebrow: "Insights",
     title: "International real estate investment guides",
     intro:
-      "Practical, verifiable analysis to invest wisely in Europe, Latin America and Dubai. No promised returns. No shortcuts. Just useful information to make better decisions.",
+      "Practical, verifiable analysis to invest wisely in Spain, Latin America and Dubai. No promised returns. No shortcuts. Just useful information to make better decisions.",
     all: "All",
     searchLabel: "Search guides",
     searchPlaceholder: "Search guides...",
