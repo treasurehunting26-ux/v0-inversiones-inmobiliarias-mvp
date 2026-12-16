@@ -6,6 +6,7 @@
 import type { Locale } from "@/lib/i18n"
 import { SITE_URL, localizedPath } from "@/lib/i18n/config"
 import type { Property } from "@/lib/properties-api"
+import { currencyIn } from "@/lib/price"
 
 /** JSON seguro para incrustar en <script> (evita cerrar la etiqueta). */
 export function jsonLd(data: unknown): string {
@@ -108,9 +109,9 @@ export function dossierLead(html: string | null | undefined, maxChars = 160): st
   return dossierPlainText(html, maxChars)
 }
 
-/** Precio numérico en euros si el rango es una cifra concreta ("4.900.000 €"); si no, null. */
+/** Precio numérico si el rango es una cifra concreta ("4.900.000 €", "USD 10.000.000"); si no, null. */
 export function priceFromRange(range: string | null | undefined): number | null {
-  if (!range || !/€|eur/i.test(range) || /[-–]|desde|from|hasta|to /i.test(range)) return null
+  if (!range || !currencyIn(range) || /[-–]|desde|from|hasta|to /i.test(range)) return null
   const digits = range.replace(/[^\d]/g, "")
   const n = Number(digits)
   return digits.length >= 5 && Number.isFinite(n) ? n : null
@@ -141,7 +142,9 @@ export function listingSchema(property: Property, locale: Locale, description: s
     ].filter(Boolean),
     offers: {
       "@type": "Offer",
-      ...(price ? { price, priceCurrency: "EUR" } : { description: property.investment_range }),
+      ...(price
+        ? { price, priceCurrency: currencyIn(property.investment_range) ?? "EUR" }
+        : { description: property.investment_range }),
       availability: "https://schema.org/InStock",
       seller: { "@id": ORG_ID },
     },
